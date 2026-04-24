@@ -1,31 +1,32 @@
-//1ro. Importaciones dependencias o librerias de REACT (completas o desestructuradas)
-//2do. Librerias o dependencias de terceros
-//3ro. Componentes o funciones propias (Las que programamos).
 import { useEffect } from 'react'
 import { Toaster } from 'react-hot-toast'
 import { AppRoutes } from './routes/AppRoutes.jsx'
-import { useAuthStore } from '../features/auth/store/authStore.js'
+// FIX: Auth -> auth (consistente con la carpeta real en el proyecto)
+import { useAuthStore } from '../features/Auth/store/authStore.js'
+import { UiConfirmHost } from '../features/Auth/components/ConfirmModal.jsx'
 
 export const App = () => {
-  const checkAuth = useAuthStore((state) => state.checkAuth);
+    const checkAuth = useAuthStore((state) => state.checkAuth);
 
-  useEffect(() => {
-    checkAuth();
-  }, [checkAuth]);
-  return (
-    <>
-      <Toaster
-        position='top-center'
-        toastOptions={{
-          style: {
-            fontFamily: 'inherit',
-            fontWeight: '600',
-            fontSize: '1rem',
-            borderRadius: '8px'
-          }
-        }}
-      />
-      <AppRoutes />
-    </>
-  )
-}
+    useEffect(() => {
+        checkAuth();
+    }, [checkAuth]);
+
+    return (
+        <>
+            <Toaster
+                position='top-center'
+                toastOptions={{
+                    style: {
+                        fontFamily: 'inherit',
+                        fontWeight: '600',
+                        fontSize: '1rem',
+                        borderRadius: '8px',
+                    },
+                }}
+            />
+            <UiConfirmHost />
+            <AppRoutes />
+        </>
+    );
+};

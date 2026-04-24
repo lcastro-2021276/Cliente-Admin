@@ -1,6 +1,9 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { login as loginRequest } from '../../../shared/apis';
+import { 
+    login as loginRequest, 
+    register as registerRequest, 
+} from '../../../shared/apis';
 import { showError } from '../../../shared/utils/toast.js';
 
 export const useAuthStore = create(
@@ -85,8 +88,27 @@ export const useAuthStore = create(
                     set({ error: message, loading: false });
                     return { success: false, error: message }
                 }
-            }//Funcion para iniciar sesion
-        }),//nose
+            },//Funcion para iniciar sesion
+            
+            register: async (formData) => {
+                try {
+                    set({ loading: true, error: null })
+                    const { data } = await registerRequest(formData);
+                    set({ loading: false })
+                    return{
+                        success: true,
+                        emailVerificationRequired: data?.emailVerificationRequired,
+                        data
+                    }
+                }catch (err) {
+                        const message = 
+                        err.response?.data?.message || "Error al registrar usuario";
+                        set({ error: message, loading: false });
+                        return { success: false, error: message }
+                }
+            }
+            
+        }),
         {name: "auth-KS-IN6AM"},
     ),
 );

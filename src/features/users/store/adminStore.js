@@ -1,9 +1,9 @@
 import { create } from "zustand";
-import { 
+import {
     getFields as getFieldsRequest,
     createField as createFieldRequest,
     updateField as updateFieldRequest,
-    deleteField
+    deleteField as deleteFieldRequest,
 } from "../../../shared/apis";
 
 export const useFieldsStore = create((set, get) => ({
@@ -11,35 +11,25 @@ export const useFieldsStore = create((set, get) => ({
     loading: false,
     error: null,
 
-    // Método para obtener los campos
     getFields: async () => {
         try {
             set({ loading: true, error: null });
             const response = await getFieldsRequest();
-            set({
-                fields: response.data.fields,
-                loading: false,
-            });
+            set({ fields: response.data.data, loading: false });
         } catch (err) {
             set({
-                error: err.response?.data?.message || "Error al cargar las canchas",
                 loading: false,
+                error: err.response?.data?.message || "Error al listar canchas",
             });
         }
     },
 
-    // Método para crear un nuevo campo
-    createFieldRequest: async (formData) => {  // Recibe `formData` como argumento
+    createField: async (formData) => {
         try {
             set({ loading: true, error: null });
-
             const response = await createFieldRequest(formData);
-
-            set({
-                fields: [response.data.field, ...get().fields], // Corregido: usar `get().fields` correctamente
-                loading: false,
-            });
-
+            // FIX: get no estaba en los parámetros + fields() tenía paréntesis de más
+            set({ fields: [response.data.data, ...get().fields], loading: false });
         } catch (err) {
             set({
                 loading: false,
@@ -48,35 +38,29 @@ export const useFieldsStore = create((set, get) => ({
         }
     },
 
-    // Método para actualizar un campo
-    updateField: async (id, formData) => {  // Recibe `formData` como argumento
+    updateField: async (id, formData) => {
         try {
             set({ loading: true, error: null });
-
             const response = await updateFieldRequest(id, formData);
-
+            // FIX: Id -> id (mayúscula inconsistente), field.id -> field._id
             set({
                 fields: get().fields.map((field) =>
-                    field._id === id ? response.data.field : field
+                    field._id === id ? response.data.data : field
                 ),
                 loading: false,
             });
-
         } catch (err) {
             set({
                 loading: false,
-                error: err.response?.data?.message || "Error al actualizar la cancha",
+                error: err.response?.data?.message || "Error no se encuentra la cancha",
             });
         }
     },
 
-    // Método para eliminar un campo
     deleteField: async (id) => {
         try {
             set({ loading: true, error: null });
-
-            await deleteField(id);
-
+            await deleteFieldRequest(id);
             set({
                 fields: get().fields.filter((field) => field._id !== id),
                 loading: false,
@@ -87,5 +71,5 @@ export const useFieldsStore = create((set, get) => ({
                 error: err.response?.data?.message || "Error al eliminar la cancha",
             });
         }
-    }
+    },
 }));

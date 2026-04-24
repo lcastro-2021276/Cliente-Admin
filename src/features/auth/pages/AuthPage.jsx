@@ -9,7 +9,7 @@ export const AuthPage = () => {
             <div className="w-full max-w-xl bg-white rounded-xl shadow-lg border-gray-200 p-6 md:pd-10">
                 <div className='flex justify-center mb-6'>
                     <img
-                        src="/src/assets/img/kinal_sports.png"
+                        src="/src/assets/img/tunb.png"
                         alt="Kinal Sports Logo"
                         className="h-20 w-auto"
                     />

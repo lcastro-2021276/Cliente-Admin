@@ -15,6 +15,6 @@ export const register = async(data)=> {
     })
 }
 
-
- 
-
+export const verifyEmail = async(token)=>{
+    return await axiosAuth.post('/auth/verify-email', { token }) //Esto lo que hace es enviar el token al backend para que lo valide y active la cuenta del usuario
+}
